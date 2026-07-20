@@ -1,226 +1,84 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+
 <meta charset="UTF-8">
-<title>Happy Birthday My Love 💜</title>
-<!-- Google Font -->
-<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
-<style>
-  body {
-    margin:0;
-    padding:0;
-    font-family: 'Montserrat', sans-serif;
-    background: linear-gradient(to bottom, #b19cd9, #e6e6fa);
-    overflow:hidden;
-    display:flex;
-    justify-content:center;
-    align-items:center;
-    height:100vh;
-  }
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
 
-  .frame {
-    background: rgba(255,255,255,0.05);
-    backdrop-filter: blur(10px);
-    border-radius:30px;
-    box-shadow:0 0 40px rgba(255,255,255,0.3);
-    padding:40px 30px;
-    max-width: 90%;
-    width: 420px;
-    text-align:center;
-    position:relative;
-    overflow:hidden;
-  }
+<title>Discipline Tracker</title>
 
-  h1 {
-    font-family: 'Great Vibes', cursive;
-    font-size:3em;
-    margin-bottom:25px;
-    color:#fff;
-    text-shadow:0 0 10px #9370db, 0 0 25px #dda0dd;
-    animation: glowText 2s ease-in-out infinite alternate;
-  }
+<link rel="stylesheet" href="style.css">
 
-  @keyframes glowText {
-    0% {text-shadow:0 0 10px #9370db, 0 0 25px #dda0dd;}
-    50% {text-shadow:0 0 15px #b19cd9, 0 0 40px #e6e6fa;}
-    100% {text-shadow:0 0 20px #dda0dd, 0 0 50px #b19cd9;}
-  }
-
-  /* Highlightable quotes */
-  .quote-box {
-    user-select: text;
-    -webkit-user-select: text;
-    -moz-user-select: text;
-    -ms-user-select: text;
-    font-size:1.4em;
-    font-weight:600;
-    margin:25px 0;
-    min-height:70px;
-    transition: opacity 0.6s ease, transform 0.6s ease;
-    opacity:1;
-    color:#fff;
-  }
-
-  /* Highlight color when selecting text */
-  .quote-box::selection {
-    background: #9370db;
-    color: #fff;
-  }
-
-  .btn {
-    margin:15px auto;
-    padding:14px 35px;
-    font-size:1.1em;
-    font-weight:700;
-    color:#fff;
-    background: linear-gradient(45deg,#9370db,#dda0dd,#e6e6fa,#c8a2c8);
-    border:none;
-    border-radius:30px;
-    cursor:pointer;
-    display:inline-block;
-    box-shadow:0 0 15px #fff;
-    transition: transform 0.3s, box-shadow 0.3s;
-  }
-
-  .btn:hover {
-    transform: scale(1.05);
-    box-shadow:0 0 25px #fff;
-  }
-
-  .gallery {
-    display:flex;
-    flex-wrap:wrap;
-    justify-content:center;
-    gap:10px;
-    margin-top:20px;
-    display:none;
-  }
-
-  .gallery img {
-    width:45%;
-    max-width:150px;
-    border-radius:15px;
-    box-shadow:0 4px 10px rgba(0,0,0,0.3);
-    transition: transform 0.4s;
-    cursor:pointer;
-  }
-
-  .gallery img:hover {
-    transform:scale(1.05);
-  }
-
-  /* Floating hearts inside frame */
-  .heart {
-    position:absolute;
-    width:14px;
-    height:14px;
-    background:#dda0dd;
-    transform:rotate(-45deg);
-    animation: float 5s linear infinite;
-    opacity:0.7;
-  }
-
-  .heart::before,
-  .heart::after {
-    content:'';
-    position:absolute;
-    width:14px;
-    height:14px;
-    background:#dda0dd;
-    border-radius:50%;
-  }
-  .heart::before { top:-7px; left:0; }
-  .heart::after { left:7px; top:0; }
-
-  @keyframes float {
-    0% {transform: translateY(0) rotate(-45deg); opacity:0.7;}
-    50% {opacity:1;}
-    100% {transform: translateY(-300px) rotate(-45deg); opacity:0;}
-  }
-</style>
 </head>
+
 <body>
 
-<div class="frame">
-  <h1>🎂 Happy Birthday My Love 💜</h1>
+<div class="container">
 
-  <div class="quote-box" id="quoteBox">Loading...</div>
-  <button class="btn" id="nextBtn">Next</button>
+<header>
 
-  <div class="gallery" id="gallery">
-    <img src="https://i.postimg.cc/MTTygcf1/IMG-20250829-WA0011.jpg" alt="Memory 1">
-    <img src="https://i.postimg.cc/d1x8FqGp/IMG-20250831-WA0004.jpg" alt="Memory 2">
-    <img src="https://i.postimg.cc/yNnmfhxV/IMG-20250906-WA0005.jpg" alt="Memory 3">
-    <img src="https://i.postimg.cc/NFx2MBXQ/IMG-20250601-060929-862.jpg" alt="Memory 4">
-  </div>
+<h1>🔥 Discipline Tracker</h1>
 
-  <button class="btn" id="surpriseBtn" style="display:none;">🎁 Click Here for Surprise 🎶</button>
+<p>Become 1% Better Every Day</p>
+
+<div class="stats">
+
+<div class="card">
+<h2 id="overall">0%</h2>
+<span>Overall</span>
 </div>
 
-<audio id="bg-music" loop>
-  <source src="https://docs.google.com/uc?export=open&id=14RO4ravIHqy2mZOQjNVBan1Hg9puUfo3" type="audio/mpeg">
-</audio>
+<div class="card">
+<h2 id="streak">0</h2>
+<span>Streak</span>
+</div>
+
+<div class="card">
+<h2 id="done">0</h2>
+<span>Completed</span>
+</div>
+
+</div>
+
+</header>
+
+<div class="table-container">
+
+<table id="habitTable">
+
+<thead>
+
+<tr>
+
+<th>Habit</th>
 
 <script>
-// Floating hearts inside frame
-const frame = document.querySelector('.frame');
-for(let i=0;i<30;i++){
-  let heart=document.createElement('div');
-  heart.className='heart';
-  heart.style.left=Math.random()*90+'%';
-  heart.style.top=Math.random()*80+'%';
-  heart.style.animationDuration=(3+Math.random()*5)+'s';
-  heart.style.width=(10+Math.random()*8)+'px';
-  heart.style.height=heart.style.width;
-  frame.appendChild(heart);
+
+for(let i=1;i<=31;i++){
+
+document.write(`<th>${i}</th>`);
+
 }
 
-// Quotes
-const quotes=[
-  "You are my everything 💜",
-  "Every moment with you is a treasure 💖",
-  "Your smile lights up my world 🌟",
-  "I love you more than words can express 💕",
-  "You are my happiness and inspiration 🥰"
-];
-let currentQuote=0;
-const quoteBox=document.getElementById('quoteBox');
-const nextBtn=document.getElementById('nextBtn');
-quoteBox.textContent=quotes[currentQuote];
-
-nextBtn.addEventListener('click',()=>{
-  quoteBox.style.opacity=0;
-  quoteBox.style.transform='scale(0.9)';
-  setTimeout(()=>{
-    currentQuote++;
-    if(currentQuote<quotes.length){
-      quoteBox.textContent=quotes[currentQuote];
-      quoteBox.style.opacity=1;
-      quoteBox.style.transform='scale(1)';
-    } else {
-      document.getElementById('gallery').style.display='flex';
-      document.getElementById('surpriseBtn').style.display='block';
-      quoteBox.style.display='none';
-      nextBtn.style.display='none';
-    }
-  },400);
-});
-
-// Surprise & Music
-const btn=document.getElementById('surpriseBtn');
-const audio=document.getElementById('bg-music');
-btn.addEventListener('click',()=>{
-  audio.volume=0;
-  audio.play().then(()=>{
-    let vol=0;
-    const fade=setInterval(()=>{
-      if(vol<1){vol+=0.02; audio.volume=vol;}
-      else clearInterval(fade);
-    },100);
-  });
-  window.open('https://drive.google.com/file/d/1xxQxCU1G14PNPvFb8aFr_MKEnkOxcPsC/view?usp=drivesdk','_blank');
-});
 </script>
+
+<th>%</th>
+
+</tr>
+
+</thead>
+
+<tbody id="tbody">
+
+</tbody>
+
+</table>
+
+</div>
+
+</div>
+
+<script src="script.js"></script>
 
 </body>
 </html>
